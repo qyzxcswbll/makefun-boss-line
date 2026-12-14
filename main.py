@@ -1,8 +1,12 @@
 import os
-line = "When you cc'd the whole department to ask why the report was late, I wanted to reply-all with your approval, timestamped three days after the deadline."
+
+line = "You moved my deadline up in the doc, down in the meeting, and sideways in Slack, so I delivered it in all three directions."
+
 try:
     os.makedirs("/output", exist_ok=True)
-    open("/output/entry.txt", "w").write(line)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(line)
 except OSError:
     pass
+
 print(line)
